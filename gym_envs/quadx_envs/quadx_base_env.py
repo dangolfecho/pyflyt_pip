@@ -195,6 +195,10 @@ class QuadXBaseEnv(gymnasium.Env):
                     coeff = -1
                 adder = coeff*(sample[0])
                 self.start_orn[0][rpy_flag] += adder
+            elif(mode == 2):
+                pass
+            elif(mode == 3):
+                pass
 
         # need to handle Nones
         if options is None:
