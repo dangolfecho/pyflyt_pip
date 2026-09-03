@@ -8,6 +8,7 @@ import gymnasium
 import numpy as np
 import pybullet as p
 from gymnasium import spaces
+import math
 
 from PyFlyt.core.aviary import Aviary
 from PyFlyt.core.utils.compile_helpers import check_numpy
@@ -123,6 +124,8 @@ class QuadXBaseEnv(gymnasium.Env):
         self.start_orn = start_orn
         self.save_orn = start_orn.copy()
         self.goal_state = goal_state
+        self.prev_l_bound = 0
+        self.prev_r_bound = 0
         self.flight_mode = flight_mode
         self.flight_dome_size = flight_dome_size
         self.max_steps = int(agent_hz * max_duration_seconds)
@@ -187,18 +190,12 @@ class QuadXBaseEnv(gymnasium.Env):
                 sample = numpy_gen.uniform(low=lower_bound, high=upper_bound,
                         size=1)
                 self.start_orn[0][rpy_flag] += sample[0]
-            elif(mode == 1):
+            else:
                 sample = numpy_gen.uniform(low=lower_bound, high=upper_bound, size=1)
                 sample_var = numpy_gen.random()
-                coeff = 1
-                if(sample_var < 0.5):
-                    coeff = -1
-                adder = coeff*(sample[0])
+                val = math.floor(sample_var+0.5)
+                adder = (-1)*(1-val)*(sample[0]) + (val)*(sample[0])
                 self.start_orn[0][rpy_flag] += adder
-            elif(mode == 2):
-                pass
-            elif(mode == 3):
-                pass
 
         # need to handle Nones
         if options is None:

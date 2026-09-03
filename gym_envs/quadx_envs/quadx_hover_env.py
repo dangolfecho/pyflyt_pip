@@ -44,7 +44,6 @@ class QuadXHoverEnv(QuadXBaseEnv):
         rpy_flag: int = 3,
         lower_bound: float = 0.0,
         upper_bound: float = 0.0,
-        max_bound: float = 3.14,
         goal_state: np.ndarray = np.array([0.0, 0.0, 1.0]),
     ):
         """__init__.
