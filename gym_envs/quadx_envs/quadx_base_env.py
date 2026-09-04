@@ -186,8 +186,9 @@ class QuadXBaseEnv(gymnasium.Env):
             upper_bound = options['upper_bound']
             mode = options['mode']
             #print(f'{rpy_flag} {lower_bound} {upper_bound} {mode}')
-            lower_bound = (pos_orn_flag == 1)*lower_bound#gives 0 for pos,
-            #maintains for orn
+            lower_bound = (pos_orn_flag == 1 or (flag != 2))*lower_bound
+            #for pos - z,
+            #maintains otherwise
             if(mode == 0):
                 sample = numpy_gen.uniform(low=lower_bound, high=upper_bound,
                         size=1)
