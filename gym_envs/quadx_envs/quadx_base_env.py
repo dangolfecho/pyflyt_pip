@@ -122,6 +122,7 @@ class QuadXBaseEnv(gymnasium.Env):
         """ ENVIRONMENT CONSTANTS """
         self.start_pos = start_pos
         self.start_orn = start_orn
+        self.save_pos = start_pos.copy()
         self.save_orn = start_orn.copy()
         self.goal_state = goal_state
         self.prev_l_bound = 0
@@ -181,6 +182,8 @@ class QuadXBaseEnv(gymnasium.Env):
         self.info["env_complete"] = False
         
         if options is not None:
+            pos_orn_flag = options['pos_orn_flag']
+            xyz_flag = options['xyz_flag']
             rpy_flag = options['rpy_flag']
             lower_bound = options['lower_bound']
             upper_bound = options['upper_bound']
@@ -189,13 +192,19 @@ class QuadXBaseEnv(gymnasium.Env):
             if(mode == 0):
                 sample = numpy_gen.uniform(low=lower_bound, high=upper_bound,
                         size=1)
-                self.start_orn[0][rpy_flag] += sample[0]
+                if(pos_orn_flag):
+                    self.start_orn[0][rpy_flag] += sample[0]
+                else:
+                    self.start_pos[0][xyz_flag] += sample[0]
             else:
                 sample = numpy_gen.uniform(low=lower_bound, high=upper_bound, size=1)
                 sample_var = numpy_gen.random()
                 val = math.floor(sample_var+0.5)
                 adder = (-1)*(1-val)*(sample[0]) + (val)*(sample[0])
-                self.start_orn[0][rpy_flag] += adder
+                if(pos_orn_flag):
+                    self.start_orn[0][rpy_flag] += adder
+                else:
+                    self.start_pos[0][xyz_flag] += adder
 
         # need to handle Nones
         if options is None:
@@ -219,6 +228,7 @@ class QuadXBaseEnv(gymnasium.Env):
             np_random=self.np_random,
             goal_state=self.goal_state,
         )
+        self.start_pos = (self.save_pos).copy()
         self.start_orn = (self.save_orn).copy()
 
         if self.render_mode == "human":
