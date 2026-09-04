@@ -220,7 +220,6 @@ class QuadXBaseEnv(gymnasium.Env):
         drone_options["camera_fps"] = int(120 / self.env_step_ratio)
 
         # init env
-        print(self.start_pos)
         self.env = Aviary(
             start_pos=self.start_pos,
             start_orn=self.start_orn,
