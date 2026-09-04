@@ -42,8 +42,7 @@ class QuadXHoverEnv(QuadXBaseEnv):
         adaptive_train_flag: bool = False,
         mode: int = 0,
         pos_orn_flag: bool = True,#True for orn False for pos
-        xyz_flag: int = 3,
-        rpy_flag: int = 3,
+        flag: int = 3,
         lower_bound: float = 0.0,
         upper_bound: float = 0.0,
         goal_state: np.ndarray = np.array([0.0, 0.0, 1.0]),
@@ -80,8 +79,7 @@ class QuadXHoverEnv(QuadXBaseEnv):
         self.sparse_reward = sparse_reward
         self.adaptive_train_flag = adaptive_train_flag
         self.pos_orn_flag = pos_orn_flag
-        self.xyz_flag = xyz_flag
-        self.rpy_flag = rpy_flag
+        self.flag = flag
         self.lower_bound = lower_bound
         self.upper_bound = upper_bound
         self.mode = mode
@@ -100,8 +98,7 @@ class QuadXHoverEnv(QuadXBaseEnv):
         if(self.adaptive_train_flag):
             options = {
                     'pos_orn_flag': self.pos_orn_flag,
-                    'xyz_flag': self.xyz_flag,
-                    'rpy_flag': self.rpy_flag,
+                    'flag': self.flag,
                     'lower_bound': self.lower_bound,
                     'upper_bound': self.upper_bound,
                     'mode': self.mode,

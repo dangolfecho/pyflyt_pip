@@ -181,8 +181,7 @@ class QuadXBaseEnv(gymnasium.Env):
         
         if options is not None:
             pos_orn_flag = options['pos_orn_flag']
-            xyz_flag = options['xyz_flag']
-            rpy_flag = options['rpy_flag']
+            flag = options['flag']
             lower_bound = options['lower_bound']
             upper_bound = options['upper_bound']
             mode = options['mode']
@@ -191,18 +190,18 @@ class QuadXBaseEnv(gymnasium.Env):
                 sample = numpy_gen.uniform(low=lower_bound, high=upper_bound,
                         size=1)
                 if(pos_orn_flag):
-                    self.start_orn[0][rpy_flag] += sample[0]
+                    self.start_orn[0][flag] += sample[0]
                 else:
-                    self.start_pos[0][xyz_flag] += sample[0]
+                    self.start_pos[0][flag] += sample[0]
             else:
                 sample = numpy_gen.uniform(low=lower_bound, high=upper_bound, size=1)
                 sample_var = numpy_gen.random()
                 val = math.floor(sample_var+0.5)
                 adder = (-1)*(1-val)*(sample[0]) + (val)*(sample[0])
                 if(pos_orn_flag):
-                    self.start_orn[0][rpy_flag] += adder
+                    self.start_orn[0][flag] += adder
                 else:
-                    self.start_pos[0][xyz_flag] += adder
+                    self.start_pos[0][flag] += adder
 
         # need to handle Nones
         if options is None:
