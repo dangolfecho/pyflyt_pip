@@ -204,7 +204,7 @@ class QuadXBaseEnv(gymnasium.Env):
                 if(pos_orn_flag):
                     self.start_orn[0][flag] += adder
                 else:
-                    self.start_pos[0][flag] += adder
+                    self.start_pos[0][flag] += (flag == 2)*(abs(adder)) + (flag != 2)*adder
 
         # need to handle Nones
         if options is None:
