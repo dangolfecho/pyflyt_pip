@@ -178,7 +178,7 @@ class QuadXBaseEnv(gymnasium.Env):
         self.info["out_of_bounds"] = False
         self.info["collision"] = False
         self.info["env_complete"] = False
-        
+
         if options is not None:
             pos_orn_flag = options['pos_orn_flag']
             flag = options['flag']
@@ -200,9 +200,12 @@ class QuadXBaseEnv(gymnasium.Env):
                 val = math.floor(sample_var+0.5)
                 adder = (-1)*(1-val)*(sample[0]) + (val)*(sample[0])
                 if(pos_orn_flag):
+                    self.start_orn[0][flag] = 0
                     self.start_orn[0][flag] += adder
                 else:
-                    self.start_pos[0][flag] += (flag == 2)*(abs(adder)) + (flag != 2)*adder
+                    self.start_pos[0][flag] = 0
+                    self.start_pos[0][flag] += ((flag == 2)*(abs(adder)) + (flag
+                        != 2)*adder)
 
         # need to handle Nones
         if options is None:
