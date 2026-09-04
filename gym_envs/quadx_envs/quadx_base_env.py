@@ -125,8 +125,6 @@ class QuadXBaseEnv(gymnasium.Env):
         self.save_pos = start_pos.copy()
         self.save_orn = start_orn.copy()
         self.goal_state = goal_state
-        self.prev_l_bound = 0
-        self.prev_r_bound = 0
         self.flight_mode = flight_mode
         self.flight_dome_size = flight_dome_size
         self.max_steps = int(agent_hz * max_duration_seconds)
