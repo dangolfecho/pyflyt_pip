@@ -186,10 +186,8 @@ class QuadXBaseEnv(gymnasium.Env):
             upper_bound = options['upper_bound']
             mode = options['mode']
             #print(f'{rpy_flag} {lower_bound} {upper_bound} {mode}')
-            lower_bound = (pos_orn_flag == 1 or (flag != 2))*lower_bound
-            #for pos - z,
-            #maintains otherwise
             if(mode == 0):
+                lower_bound = (pos_orn_flag == 1 or flag != 2)*(lower_bound)
                 sample = numpy_gen.uniform(low=lower_bound, high=upper_bound,
                         size=1)
                 if(pos_orn_flag):
@@ -219,6 +217,7 @@ class QuadXBaseEnv(gymnasium.Env):
         drone_options["camera_fps"] = int(120 / self.env_step_ratio)
 
         # init env
+        print(self.start_pos)
         self.env = Aviary(
             start_pos=self.start_pos,
             start_orn=self.start_orn,
