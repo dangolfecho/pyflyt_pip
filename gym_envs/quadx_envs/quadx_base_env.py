@@ -229,6 +229,9 @@ class QuadXBaseEnv(gymnasium.Env):
             np_random=self.np_random,
             goal_state=self.goal_state,
         )
+        #print(self.goal_state)
+        #print(self.start_pos)
+        #print(self.start_orn)
         self.start_pos = (self.save_pos).copy()
         self.start_orn = (self.save_orn).copy()
 
