@@ -70,6 +70,7 @@ class QuadXHoverEnv(QuadXBaseEnv):
             render_resolution=render_resolution,
             start_pos=start_pos,
             start_orn=start_orn,
+            goal_state=goal_state,
         )
 
         """GYMNASIUM STUFF"""
