@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Literal
+from typing import Any, Literal, Dict
 
 import numpy as np
 
@@ -37,15 +37,15 @@ class QuadXHoverEnv(QuadXBaseEnv):
         agent_hz: int = 40,
         render_mode: None | Literal["human", "rgb_array"] = None,
         render_resolution: tuple[int, int] = (480, 480),
-        start_pos: np.ndarray = np.array([[0.0, 0.0, 1.0]]),
-        start_orn: np.ndarray = np.array([[0.0, 0.0, 0.0]]),
         adaptive_train_flag: bool = False,
         mode: int = 0,
         pos_orn_flag: bool = True,#True for orn False for pos
         flag: int = 3,
         lower_bound: float = 0.0,
         upper_bound: float = 0.0,
-        goal_state: np.ndarray = np.array([0.0, 0.0, 1.0]),
+        start_pos_dict: dict[str, float] = {"x": 0.0, "y": 0.0, "z": 0.0},
+        start_orn_dict: dict[str, float] = {"r": 0.0, "p": 0.0, "y": 0.0},
+        goal_state_dict: dict[str, float] = {"x": 0.0, "y": 0.0, "z": 0.0},
     ):
         """__init__.
 
@@ -60,6 +60,9 @@ class QuadXHoverEnv(QuadXBaseEnv):
             render_resolution (tuple[int, int]): render_resolution.
 
         """
+        start_pos = np.array([[start_pos_dict["x"], start_pos_dict["y"], start_pos_dict["z"]]])
+        start_orn = np.array([[start_orn_dict["r"], start_orn_dict["p"], start_orn_dict["y"]]])
+        goal_state = np.array([goal_state_dict["x"], goal_state_dict["y"], goal_state_dict["z"]])
         super().__init__(
             flight_mode=flight_mode,
             flight_dome_size=flight_dome_size,
