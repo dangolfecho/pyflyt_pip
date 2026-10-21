@@ -29,6 +29,10 @@ register(
     id="PyFlyt/QuadX-Ball-In-Cup-v4",
     entry_point="PyFlyt.gym_envs.quadx_envs.quadx_ball_in_cup_env:QuadXBallInCupEnv",
 )
+register(
+    id="PyFlyt/QuadX-Wind-v1",
+    entry_point="PyFlyt.gym_envs.quadx_envs.quadx_wind_env:QuadXWindEnv",
+)
 
 # Fixedwing Envs
 register(
