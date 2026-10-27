@@ -90,6 +90,7 @@ class QuadXHoverEnv(QuadXBaseEnv):
         self.upper_bound = upper_bound
         self.mode = mode
         self.goal_state = goal_state
+        self.active_rl_override = active_rl_override
 
     def reset(
         self, *, seed: None | int = None, options: None | dict[str, Any] = dict()
