@@ -29,6 +29,7 @@ class QuadXHoverEnv(QuadXBaseEnv):
 
     def __init__(
         self,
+        active_rl_override: bool = False,
         sparse_reward: bool = False,
         flight_mode: int = 0,
         flight_dome_size: float = 3.0,
@@ -64,6 +65,7 @@ class QuadXHoverEnv(QuadXBaseEnv):
         start_orn = np.array([[start_orn_dict["r"], start_orn_dict["p"], start_orn_dict["y"]]])
         goal_state = np.array([goal_state_dict["x"], goal_state_dict["y"], goal_state_dict["z"]])
         super().__init__(
+            active_rl_override=active_rl_override,
             flight_mode=flight_mode,
             flight_dome_size=flight_dome_size,
             max_duration_seconds=max_duration_seconds,
