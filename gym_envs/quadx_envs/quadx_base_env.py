@@ -231,6 +231,7 @@ class QuadXBaseEnv(gymnasium.Env):
             drone_options=drone_options,
             np_random=self.np_random,
             goal_state=self.goal_state,
+            active_rl_override=self.active_rl_override,
         )
         #print(self.goal_state)
         #print(self.start_pos)
