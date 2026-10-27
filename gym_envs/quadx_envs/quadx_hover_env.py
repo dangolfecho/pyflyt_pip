@@ -62,7 +62,11 @@ class QuadXHoverEnv(QuadXBaseEnv):
 
         """
         start_pos = np.array([[start_pos_dict["x"], start_pos_dict["y"], start_pos_dict["z"]]])
-        start_orn = np.array([[start_orn_dict["r"], start_orn_dict["p"], start_orn_dict["y"]]])
+        if(active_rl_override):
+            start_orn = np.array([[start_orn_dict["r"], start_orn_dict["p"],
+            start_orn_dict["y"], start_orn_dict['a']]])
+        else:
+            start_orn = np.array([[start_orn_dict["r"], start_orn_dict["p"], start_orn_dict["y"]]])
         goal_state = np.array([goal_state_dict["x"], goal_state_dict["y"], goal_state_dict["z"]])
         super().__init__(
             active_rl_override=active_rl_override,
