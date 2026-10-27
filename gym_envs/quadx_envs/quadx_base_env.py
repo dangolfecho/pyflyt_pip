@@ -64,6 +64,7 @@ class QuadXBaseEnv(gymnasium.Env):
             )
         self.render_mode = render_mode
         self.render_resolution = render_resolution
+        self.active_rl_override = active_rl_override
 
         """GYMNASIUM STUFF"""
         # attitude size increases by 1 for quaternion
