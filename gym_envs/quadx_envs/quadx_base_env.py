@@ -299,6 +299,7 @@ class QuadXBaseEnv(gymnasium.Env):
         """compute_base_term_trunc_reward."""
         # exceed step count
         if self.step_count > self.max_steps:
+            print("YOOO IT IS HERE")
             self.truncation |= True
 
         # if anything hits the floor, basically game over
