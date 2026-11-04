@@ -81,6 +81,7 @@ class Aviary(bullet_client.BulletClient):
         seed: None | int = None,
         np_random: None | np.random.Generator = None,
         goal_state: np.ndarray = np.array([0.0, 0.0, 1.0]),
+        active_rl_override: bool = False,
     ):
         """Initializes a PyBullet environment that hosts UAVs and other entities.
 
@@ -102,6 +103,7 @@ class Aviary(bullet_client.BulletClient):
             np_random (None | np.random.Generator): a numpy random number generator to be used for RNG.
 
         """
+        self.active_rl_override = active_rl_override
         super().__init__(p.GUI if render else p.DIRECT)
         print("\033[A                             \033[A")
 
@@ -126,7 +128,7 @@ class Aviary(bullet_client.BulletClient):
             raise AviaryInitException(
                 f"start_pos must be shape (n, 3), currently {start_pos.shape}."
             )
-        if start_orn.shape != start_pos.shape:
+        if (not(active_rl_override) and start_orn.shape != start_pos.shape):
             raise AviaryInitException(
                 f"start_orn must be same shape as start_pos, currently {start_orn.shape}."
             )
@@ -261,6 +263,7 @@ class Aviary(bullet_client.BulletClient):
                     start_orn=start_orn,
                     physics_hz=self.physics_hz,
                     np_random=self.np_random,
+                    active_rl_override=self.active_rl_override,
                     **drone_options,
                 )
             )

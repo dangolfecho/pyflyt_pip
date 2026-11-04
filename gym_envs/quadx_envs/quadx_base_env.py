@@ -25,6 +25,7 @@ class QuadXBaseEnv(gymnasium.Env):
 
     def __init__(
         self,
+        active_rl_override: bool = False,
         start_pos: np.ndarray = np.array([[0.0, 0.0, 1.0]]),
         start_orn: np.ndarray = np.array([[0.0, 0.0, 0.0]]),
         flight_mode: int = 0,
@@ -63,6 +64,7 @@ class QuadXBaseEnv(gymnasium.Env):
             )
         self.render_mode = render_mode
         self.render_resolution = render_resolution
+        self.active_rl_override = active_rl_override
 
         """GYMNASIUM STUFF"""
         # attitude size increases by 1 for quaternion
@@ -180,32 +182,33 @@ class QuadXBaseEnv(gymnasium.Env):
         self.info["env_complete"] = False
 
         if options is not None:
-            pos_orn_flag = options['pos_orn_flag']
-            flag = options['flag']
-            lower_bound = options['lower_bound']
-            upper_bound = options['upper_bound']
-            mode = options['mode']
-            #print(f'{rpy_flag} {lower_bound} {upper_bound} {mode}')
-            if(mode == 0):
-                lower_bound = (pos_orn_flag == 1 or flag != 2)*(lower_bound)
-                sample = numpy_gen.uniform(low=lower_bound, high=upper_bound,
-                        size=1)
-                if(pos_orn_flag):
-                    self.start_orn[0][flag] += sample[0]
+            if(not(self.active_rl_override)):
+                pos_orn_flag = options['pos_orn_flag']
+                flag = options['flag']
+                lower_bound = options['lower_bound']
+                upper_bound = options['upper_bound']
+                mode = options['mode']
+                #print(f'{rpy_flag} {lower_bound} {upper_bound} {mode}')
+                if(mode == 0):
+                    lower_bound = (pos_orn_flag == 1 or flag != 2)*(lower_bound)
+                    sample = numpy_gen.uniform(low=lower_bound, high=upper_bound,
+                            size=1)
+                    if(pos_orn_flag):
+                        self.start_orn[0][flag] += sample[0]
+                    else:
+                        self.start_pos[0][flag] += sample[0]
                 else:
-                    self.start_pos[0][flag] += sample[0]
-            else:
-                sample = numpy_gen.uniform(low=lower_bound, high=upper_bound, size=1)
-                sample_var = numpy_gen.random()
-                val = math.floor(sample_var+0.5)
-                adder = (-1)*(1-val)*(sample[0]) + (val)*(sample[0])
-                if(pos_orn_flag):
-                    self.start_orn[0][flag] = 0
-                    self.start_orn[0][flag] += adder
-                else:
-                    self.start_pos[0][flag] = 0
-                    self.start_pos[0][flag] += ((flag == 2)*(abs(adder)) + (flag
-                        != 2)*adder)
+                    sample = numpy_gen.uniform(low=lower_bound, high=upper_bound, size=1)
+                    sample_var = numpy_gen.random()
+                    val = math.floor(sample_var+0.5)
+                    adder = (-1)*(1-val)*(sample[0]) + (val)*(sample[0])
+                    if(pos_orn_flag):
+                        self.start_orn[0][flag] = 0
+                        self.start_orn[0][flag] += adder
+                    else:
+                        self.start_pos[0][flag] = 0
+                        self.start_pos[0][flag] += ((flag == 2)*(abs(adder)) + (flag
+                            != 2)*adder)
 
         # need to handle Nones
         if options is None:
@@ -228,6 +231,7 @@ class QuadXBaseEnv(gymnasium.Env):
             drone_options=drone_options,
             np_random=self.np_random,
             goal_state=self.goal_state,
+            active_rl_override=self.active_rl_override,
         )
         #print(self.goal_state)
         #print(self.start_pos)

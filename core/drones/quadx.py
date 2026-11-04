@@ -36,6 +36,7 @@ class QuadX(DroneClass):
         camera_position_offset: np.ndarray = np.array([0.0, 0.0, 0.0]),
         camera_resolution: tuple[int, int] = (128, 128),
         camera_fps: None | int = None,
+        active_rl_override: bool = False,
     ):
         """Creates a drone in the QuadX configuration and handles all relevant control and physics.
 
@@ -66,6 +67,7 @@ class QuadX(DroneClass):
             model_dir=model_dir,
             drone_model=drone_model,
             np_random=np_random,
+            active_rl_override=active_rl_override,
         )
         """
         DRONE CONTROL
@@ -125,7 +127,7 @@ class QuadX(DroneClass):
                 thrust_unit=thrust_unit,
                 noise_ratio=noise_ratio,
             )
-
+            self.active_rl_override = active_rl_override
             # motor mapping from command to individual motors
             self.motor_map = np.array(
                 [

@@ -78,6 +78,7 @@ class DroneClass(ABC):
         drone_model: str,
         model_dir: None | str = None,
         np_random: None | np.random.Generator = None,
+        active_rl_override: bool = False,
     ):
         """Defines the default configuration for UAVs, to be used in conjunction with the Aviary class.
 
@@ -111,8 +112,12 @@ class DroneClass(ABC):
         self.camera: Camera
 
         """DEFINE SPAWN"""
+        self.active_rl_override = active_rl_override
         self.start_pos = start_pos
-        self.start_orn = self.p.getQuaternionFromEuler(start_orn)
+        if(self.active_rl_override):
+            self.start_orn = start_orn
+        else:
+            self.start_orn = self.p.getQuaternionFromEuler(start_orn)
         self.Id = self.p.loadURDF(
             self.drone_path,
             basePosition=self.start_pos,
