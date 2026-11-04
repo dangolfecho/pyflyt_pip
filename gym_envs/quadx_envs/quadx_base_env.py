@@ -320,6 +320,7 @@ class QuadXBaseEnv(gymnasium.Env):
 
         """
         # unsqueeze the action to be usable in aviary
+        self.prev_action = self.action
         self.action = action.copy()
 
         # reset the reward and set the action
