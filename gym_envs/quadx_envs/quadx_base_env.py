@@ -183,7 +183,9 @@ class QuadXBaseEnv(gymnasium.Env):
 
         print(options)
 
-        if options is not None:
+        if options is None or options == {}:
+            options = dict()
+        else:
             if(not(self.active_rl_override)):
                 pos_orn_flag = options['pos_orn_flag']
                 flag = options['flag']
@@ -213,8 +215,6 @@ class QuadXBaseEnv(gymnasium.Env):
                             != 2)*adder)
 
         # need to handle Nones
-        if options is None:
-            options = dict()
         if drone_options is None:
             drone_options = dict()
 
