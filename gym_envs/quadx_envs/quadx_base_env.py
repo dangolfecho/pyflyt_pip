@@ -181,6 +181,8 @@ class QuadXBaseEnv(gymnasium.Env):
         self.info["collision"] = False
         self.info["env_complete"] = False
 
+        print(options)
+
         if options is not None:
             if(not(self.active_rl_override)):
                 pos_orn_flag = options['pos_orn_flag']
