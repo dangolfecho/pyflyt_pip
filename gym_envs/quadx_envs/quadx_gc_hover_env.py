@@ -6,10 +6,10 @@ from typing import Any, Literal, Dict
 
 import numpy as np
 
-from PyFlyt.gym_envs.quadx_envs.quadx_base_env import QuadXBaseEnv
+from PyFlyt.gym_envs.quadx_envs.quadx_gc_base_env import QuadXGCBaseEnv
 
 
-class QuadXHoverEnv(QuadXBaseEnv):
+class QuadXGCHoverEnv(QuadXGCBaseEnv):
     """Simple Hover Environment.
 
     Actions are vp, vq, vr, T, ie: angular rates and thrust.
@@ -76,16 +76,16 @@ class QuadXHoverEnv(QuadXBaseEnv):
         goal_state = np.array([goal_state_dict["x"], goal_state_dict["y"], goal_state_dict["z"]])
         self.goal_lower_bound = np.array([goal_lower_bound['x'],
                                           goal_lower_bound['y'],
-                                          goal_lower_bound['z'])
+                                          goal_lower_bound['z']])
         self.goal_upper_bound = np.array([goal_upper_bound['x'],
                                           goal_upper_bound['y'],
-                                          goal_upper_bound['z'])
+                                          goal_upper_bound['z']])
         self.start_pos_lower_bound = np.array([start_pos_lower_bound['x'],
                                           start_pos_lower_bound['y'],
-                                          start_pos_lower_bound['z'])
+                                          start_pos_lower_bound['z']])
         self.start_pos_upper_bound = np.array([start_pos_upper_bound['x'],
                                           start_pos_upper_bound['y'],
-                                          start_pos_upper_bound['z'])
+                                          start_pos_upper_bound['z']])
         super().__init__(
             active_rl_override=active_rl_override,
             flight_mode=flight_mode,
@@ -174,6 +174,7 @@ class QuadXHoverEnv(QuadXBaseEnv):
                 [ang_vel, quaternion, lin_vel, lin_pos, self.action, aux_state,
                  self.goal_state,], axis=-1
             )
+            #print(self.state)
 
     def compute_term_trunc_reward(self) -> None:
         """Computes the termination, truncation, and reward of the current timestep."""

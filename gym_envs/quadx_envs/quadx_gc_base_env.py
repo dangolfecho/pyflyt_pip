@@ -14,11 +14,6 @@ import math
 from PyFlyt.core.aviary import Aviary
 from PyFlyt.core.utils.compile_helpers import check_numpy
 
-SEED = 42
-
-numpy_gen = np.random.default_rng(SEED)
-
-
 class QuadXGCBaseEnv(gymnasium.Env):
     """Base PyFlyt Environment for the QuadX model using the Gymnasium API."""
 
@@ -116,13 +111,16 @@ class QuadXGCBaseEnv(gymnasium.Env):
         self.action_space = spaces.Box(low=low, high=high, dtype=np.float64)
 
         # the whole implicit state space = attitude + previous action + auxiliary information
+        goal_shape = 3
+
         self.combined_space = spaces.Box(
             low=-np.inf,
             high=np.inf,
             shape=(
                 attitude_shape
                 + self.action_space.shape[0]
-                + self.auxiliary_space.shape[0],
+                + self.auxiliary_space.shape[0]
+                + goal_shape,
             ),
             dtype=np.float64,
         )
@@ -203,15 +201,15 @@ class QuadXGCBaseEnv(gymnasium.Env):
                 #print(f'{rpy_flag} {lower_bound} {upper_bound} {mode}')
                 if(mode == 0):
                     lower_bound = (pos_orn_flag == 1 or flag != 2)*(lower_bound)
-                    sample = numpy_gen.uniform(low=lower_bound, high=upper_bound,
+                    sample = self.np_random.uniform(low=lower_bound, high=upper_bound,
                             size=1)
                     if(pos_orn_flag):
                         self.start_orn[0][flag] += sample[0]
                     else:
                         self.start_pos[0][flag] += sample[0]
                 else:
-                    sample = numpy_gen.uniform(low=lower_bound, high=upper_bound, size=1)
-                    sample_var = numpy_gen.random()
+                    sample = self.np_random.uniform(low=lower_bound, high=upper_bound, size=1)
+                    sample_var = self.np_random.random()
                     val = math.floor(sample_var+0.5)
                     adder = (-1)*(1-val)*(sample[0]) + (val)*(sample[0])
                     if(pos_orn_flag):
@@ -234,21 +232,24 @@ class QuadXGCBaseEnv(gymnasium.Env):
         )
         drone_options["camera_fps"] = int(120 / self.env_step_ratio)
 
-        self.start_pos = [numpy_gen.uniform(low=start_pos_lower_bound[0],
-                                   high=start_pos_upper_bound[0], size=1),
-                 numpy_gen.uniform(low=start_pos_lower_bound[1],
-                                   high=start_pos_upper_bound[1], size=1),
-                 numpy_gen.uniform(low=start_pos_lower_bound[2],
-                                   high=start_pos_upper_bound[2], size=1)]
-        self.start_pos = numpy.array(self.start_pos)
+        self.start_pos = [self.np_random.uniform(low=self.start_pos_lower_bound[0],
+                                   high=self.start_pos_upper_bound[0],
+                                            size=1)[0],
+                 self.np_random.uniform(low=self.start_pos_lower_bound[1],
+                                   high=self.start_pos_upper_bound[1],
+                                   size=1)[0],
+                 self.np_random.uniform(low=self.start_pos_lower_bound[2],
+                                   high=self.start_pos_upper_bound[2],
+                                   size=1)[0]]
+        self.start_pos = np.array([self.start_pos])
 
-        self.goal_state = [numpy_gen.uniform(low=goal_lower_bound[0],
-                                   high=goal_upper_bound[0], size=1),
-                 numpy_gen.uniform(low=goal_lower_bound[1],
-                                   high=goal_upper_bound[1], size=1),
-                 numpy_gen.uniform(low=goal_lower_bound[2],
-                                   high=goal_upper_bound[2], size=1)]
-        self.goal_state = numpy.array(self.goal_state)
+        self.goal_state = [self.np_random.uniform(low=self.goal_lower_bound[0],
+                                   high=self.goal_upper_bound[0], size=1)[0],
+                 self.np_random.uniform(low=self.goal_lower_bound[1],
+                                   high=self.goal_upper_bound[1], size=1)[0],
+                 self.np_random.uniform(low=self.goal_lower_bound[2],
+                                   high=self.goal_upper_bound[2], size=1)[0]]
+        self.goal_state = np.array(self.goal_state)
 
         # init env
         self.env = Aviary(

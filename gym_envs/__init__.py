@@ -45,3 +45,8 @@ register(
     id="PyFlyt/Rocket-Landing-v4",
     entry_point="PyFlyt.gym_envs.rocket_envs.rocket_landing_env:RocketLandingEnv",
 )
+
+register(
+    id="PyFlyt/QuadX-GC-Hover-v1",
+    entry_point="PyFlyt.gym_envs.quadx_envs.quadx_gc_hover_env:QuadXGCHoverEnv",
+)
