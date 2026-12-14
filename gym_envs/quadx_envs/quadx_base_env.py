@@ -6,6 +6,7 @@ from typing import Any, Literal
 
 import gymnasium
 import numpy as np
+#import pandas as pd
 import pybullet as p
 from gymnasium import spaces
 import math
@@ -65,6 +66,7 @@ class QuadXBaseEnv(gymnasium.Env):
         self.render_mode = render_mode
         self.render_resolution = render_resolution
         self.active_rl_override = active_rl_override
+        #self.Z_vals = []
 
         """GYMNASIUM STUFF"""
         # attitude size increases by 1 for quaternion
@@ -139,6 +141,8 @@ class QuadXBaseEnv(gymnasium.Env):
     def close(self) -> None:
         """Disconnects the internal Aviary."""
         # if we already have an env, disconnect from it
+        #df = pd.DataFrame(self.Z_vals)
+        #df.to_csv("height_vals.csv")
         if hasattr(self, "env"):
             self.env.disconnect()
 
@@ -288,6 +292,8 @@ class QuadXBaseEnv(gymnasium.Env):
 
         # quaternion angles
         quaternion = p.getQuaternionFromEuler(ang_pos)
+
+        #self.Z_vals.append(lin_pos[2])
 
         return ang_vel, ang_pos, lin_vel, lin_pos, quaternion
 
