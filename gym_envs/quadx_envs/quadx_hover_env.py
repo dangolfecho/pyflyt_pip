@@ -47,6 +47,8 @@ class QuadXHoverEnv(QuadXBaseEnv):
         start_pos_dict: dict[str, float] = {"x": 0.0, "y": 0.0, "z": 1.0},
         start_orn_dict: dict[str, float] = {"r": 0.0, "p": 0.0, "y": 0.0},
         goal_state_dict: dict[str, float] = {"x": 0.0, "y": 0.0, "z": 1.0},
+        start_lin_vel_dict: None | dict[str, float] = None,
+        start_ang_vel_dict: None | dict[str, float] = None,
         reward_func: int = 0,
     ):
         """__init__.
@@ -70,6 +72,14 @@ class QuadXHoverEnv(QuadXBaseEnv):
         else:
             start_orn = np.array([[start_orn_dict["r"], start_orn_dict["p"], start_orn_dict["y"]]])
         goal_state = np.array([goal_state_dict["x"], goal_state_dict["y"], goal_state_dict["z"]])
+        if(start_lin_vel_dict is not None):
+            start_lin_vel = np.array([start_lin_vel_dict["vx"], start_lin_vel_dict["vy"], start_lin_vel_dict["vz"]])
+        else:
+            start_lin_vel = None
+        if(start_ang_vel_dict is not None):
+            start_ang_vel = np.array([start_ang_vel_dict["wx"], start_ang_vel_dict["wy"], start_ang_vel_dict["wz"]])
+        else:
+            start_ang_vel = None
         super().__init__(
             active_rl_override=active_rl_override,
             flight_mode=flight_mode,
@@ -82,6 +92,8 @@ class QuadXHoverEnv(QuadXBaseEnv):
             start_pos=start_pos,
             start_orn=start_orn,
             goal_state=goal_state,
+            start_lin_vel=start_lin_vel,
+            start_ang_vel=start_ang_vel,
         )
 
         """GYMNASIUM STUFF"""

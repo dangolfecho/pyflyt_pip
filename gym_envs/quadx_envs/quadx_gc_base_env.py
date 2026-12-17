@@ -24,6 +24,8 @@ class QuadXGCBaseEnv(gymnasium.Env):
         active_rl_override: bool = False,
         start_pos: np.ndarray = np.array([[0.0, 0.0, 1.0]]),
         start_orn: np.ndarray = np.array([[0.0, 0.0, 0.0]]),
+        start_lin_vel: None | np.ndarray = None,
+        start_ang_vel: None | np.ndarray = None,
         flight_mode: int = 0,
         flight_dome_size: float = np.inf,
         max_duration_seconds: float = 10.0,
@@ -128,6 +130,8 @@ class QuadXGCBaseEnv(gymnasium.Env):
         """ ENVIRONMENT CONSTANTS """
         self.start_pos = start_pos
         self.start_orn = start_orn
+        self.start_lin_vel = start_lin_vel
+        self.start_ang_vel = start_ang_vel
         self.save_pos = start_pos.copy()
         self.save_orn = start_orn.copy()
         self.goal_state = goal_state
@@ -285,6 +289,13 @@ class QuadXGCBaseEnv(gymnasium.Env):
         for _ in range(10):
             self.env.step()
 
+        if (self.start_ang_vel is not None) and (self.start_lin_vel is not
+                                                 None):
+            d = self.env.drones[0]
+            self.env.resetBaseVelocity(d.Id,
+                                       linearVelocity=self.start_lin_vel,
+                                       angularVelocity=self.start_ang_vel,)
+            d.update_state()
         self.compute_state()
 
     def compute_state(self) -> None:
