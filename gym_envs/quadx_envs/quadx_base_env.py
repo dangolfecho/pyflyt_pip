@@ -14,11 +14,6 @@ import math
 from PyFlyt.core.aviary import Aviary
 from PyFlyt.core.utils.compile_helpers import check_numpy
 
-SEED = 42
-
-numpy_gen = np.random.default_rng(SEED)
-
-
 class QuadXBaseEnv(gymnasium.Env):
     """Base PyFlyt Environment for the QuadX model using the Gymnasium API."""
 
@@ -39,6 +34,8 @@ class QuadXBaseEnv(gymnasium.Env):
         render_mode: None | Literal["human", "rgb_array"] = None,
         render_resolution: tuple[int, int] = (480, 480),
         goal_state: np.ndarray = np.array([0.0, 0.0, 1.0]),
+        start_pos_lower_bound: np.ndarray = np.array([0.0, 0.0, 10.0]),
+        start_pos_upper_bound: np.ndarray = np.array([0.0, 0.0, 10.0]),
     ):
         """__init__.
 
@@ -130,6 +127,8 @@ class QuadXBaseEnv(gymnasium.Env):
         self.start_orn = start_orn
         self.start_lin_vel = start_lin_vel
         self.start_ang_vel = start_ang_vel
+        self.start_pos_lower_bound = start_pos_lower_bound
+        self.start_pos_upper_bound = start_pos_upper_bound
         self.save_pos = start_pos.copy()
         self.save_orn = start_orn.copy()
         self.goal_state = goal_state
@@ -229,6 +228,17 @@ class QuadXBaseEnv(gymnasium.Env):
             self.render_mode
         )
         drone_options["camera_fps"] = int(120 / self.env_step_ratio)
+
+        self.start_pos = [self.np_random.uniform(low=self.start_pos_lower_bound[0],
+                                   high=self.start_pos_upper_bound[0],
+                                            size=1)[0],
+                 self.np_random.uniform(low=self.start_pos_lower_bound[1],
+                                   high=self.start_pos_upper_bound[1],
+                                   size=1)[0],
+                 self.np_random.uniform(low=self.start_pos_lower_bound[2],
+                                   high=self.start_pos_upper_bound[2],
+                                   size=1)[0]]
+        self.start_pos = np.array([self.start_pos])
 
         # init env
         self.env = Aviary(

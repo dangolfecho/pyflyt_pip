@@ -50,6 +50,10 @@ class QuadXHoverEnv(QuadXBaseEnv):
         start_lin_vel_dict: None | dict[str, float] = None,
         start_ang_vel_dict: None | dict[str, float] = None,
         reward_func: int = 0,
+        start_pos_lower_bound_dict: dict[str, float] = {"x": 0.0, "y": 0.0,
+                                                          "z": 10.0},
+        start_pos_upper_bound_dict: dict[str, float] = {"x": 0.0, "y": 0.0,
+                                                          "z": 10.0},
     ):
         """__init__.
 
@@ -80,6 +84,13 @@ class QuadXHoverEnv(QuadXBaseEnv):
             start_ang_vel = np.array([start_ang_vel_dict["wx"], start_ang_vel_dict["wy"], start_ang_vel_dict["wz"]])
         else:
             start_ang_vel = None
+        start_pos_lower_bound = np.array([start_pos_lower_bound_dict["x"],
+                                                start_pos_lower_bound_dict["y"],
+                                                start_pos_lower_bound_dict["z"],])
+        start_pos_upper_bound = np.array([start_pos_upper_bound_dict["x"],
+                                                start_pos_upper_bound_dict["y"],
+                                                start_pos_upper_bound_dict["z"],])
+        
         super().__init__(
             active_rl_override=active_rl_override,
             flight_mode=flight_mode,
@@ -94,6 +105,9 @@ class QuadXHoverEnv(QuadXBaseEnv):
             goal_state=goal_state,
             start_lin_vel=start_lin_vel,
             start_ang_vel=start_ang_vel,
+            start_pos_lower_bound=start_pos_lower_bound,
+            start_pos_upper_bound=start_pos_upper_bound,
+
         )
 
         """GYMNASIUM STUFF"""
